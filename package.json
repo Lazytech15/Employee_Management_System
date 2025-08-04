@@ -1,0 +1,79 @@
+{
+  "name": "employeeprofile",
+  "version": "1.0.0",
+  "description": "Employee Management System for Philippines",
+  "main": "electron/main.js",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "npm run build && concurrently \"vite\" \"wait-on http://localhost:5173 && electron electron/main.js\"",
+    "dev-watch": "npm run build && concurrently \"vite build --watch\" \"vite\" \"wait-on http://localhost:5173 && wait-on dist/index.html && electron electron/main.js\"",
+    "dev-simple": "npm run build && concurrently \"vite\" \"wait-on http://localhost:5173 && electron electron/main.js\"",
+    "dev-build-once": "npm run build && concurrently \"vite\" \"wait-on http://localhost:5173 && electron electron/main.js\"",
+    "build": "vite build",
+    "build-electron": "npm run build && electron-builder",
+    "start": "electron electron/main.js",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "check-db": "node scripts/check-database.js",
+    "dist": "npm run build && electron-builder --publish=never"
+  },
+  "build": {
+    "appId": "com.company.employee-management-ph",
+    "productName": "Employee Management System Philippines",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": ["dist/**/*", "electron/**/*", "node_modules/**/*"],
+    "extraResources": [
+      {
+        "from": "electron/assets",
+        "to": "assets",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "electron/assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "electron/assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "electron/assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "bcryptjs": "^3.0.2",
+    "jsonwebtoken": "^9.0.2",
+    "lucide": "^0.535.0",
+    "lucide-react": "^0.535.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.0",
+    "sqlite3": "^5.1.7",
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.6.0",
+    "concurrently": "^9.2.0",
+    "electron": "^37.2.5",
+    "eslint": "^9.30.1",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "vite": "^7.0.4",
+    "wait-on": "^8.0.4"
+  }
+}
